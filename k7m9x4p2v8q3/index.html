@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0B0D11">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="apple-mobile-web-app-title" content="MT XIN KEY">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MT XIN KEY — Admin Mobile</title>
+<style>
+  :root {
+    --bg: #0B0D11;
+    --surface: #13161E;
+    --surface-2: #1A1F2B;
+    --border: #252C3D;
+    --border-active: #3B465E;
+    --text: #F3F5F8;
+    --muted: #8E9AAF;
+    --mtxk: #10B981;
+    --mtxk-dim: rgba(16, 185, 129, 0.14);
+    --ngok: #38BDF8;
+    --ngok-dim: rgba(56, 189, 248, 0.14);
+    --amber: #F59E0B;
+    --danger: #EF4444;
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    padding: max(16px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom));
+  }
+  .app {
+    width: 100%;
+    max-width: 460px;
+  }
+  .hidden { display: none !important; }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding: 4px 2px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    color: var(--mtxk);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    height: 40px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 150ms, color 150ms, background 150ms;
+  }
+  .btn-ghost:active { background: var(--surface-2); color: var(--text); }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Lock screen */
+  .lock-wrap {
+    margin-top: 8vh;
+  }
+  .lock-head {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .lock-shield {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    color: var(--mtxk);
+  }
+  .lock-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .lock-head p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Inputs */
+  .input-row {
+    display: flex;
+    gap: 8px;
+  }
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    height: 48px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 14px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 150ms;
+  }
+  input.mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: 0.04em;
+    font-size: 14px;
+  }
+  input:focus { border-color: var(--mtxk); }
+  .btn-paste {
+    flex: 0 0 auto;
+    height: 48px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .btn-paste:active { background: #232A3A; }
+
+  /* Product list */
+  .prod-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .prod-item {
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 150ms, background 150ms;
+  }
+  .prod-item .prod-name {
+    font-size: 14px;
+    font-weight: 600;
+    display: block;
+  }
+  .prod-item .prod-sub {
+    font-size: 11px;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+  }
+  .badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    flex: 0 0 auto;
+  }
+  .badge-mtxk { background: var(--mtxk-dim); color: var(--mtxk); }
+  .badge-ngok { background: var(--ngok-dim); color: var(--ngok); }
+  .prod-item.active-mtxk {
+    border-color: var(--mtxk);
+    background: rgba(16, 185, 129, 0.08);
+  }
+  .prod-item.active-ngok {
+    border-color: var(--ngok);
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  /* Duration grid */
+  .dur-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .dur-btn {
+    height: 46px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 150ms, background 150ms, color 150ms;
+  }
+  .dur-btn.active {
+    border-color: var(--mtxk);
+    background: var(--mtxk-dim);
+    color: #ECFDF5;
+  }
+  .dur-btn.active.ngok-mode {
+    border-color: var(--ngok);
+    background: var(--ngok-dim);
+    color: #F0F9FF;
+  }
+
+  /* Primary CTA */
+  .btn-primary {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--mtxk);
+    color: #052E16;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: opacity 150ms, transform 100ms, background 150ms;
+  }
+  .btn-primary.ngok-mode {
+    background: var(--ngok);
+    color: #082F49;
+  }
+  .btn-primary:active { transform: scale(0.99); opacity: 0.92; }
+  .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Output box */
+  .key-box {
+    width: 100%;
+    min-height: 82px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #E2E8F0;
+    word-break: break-all;
+    resize: none;
+    outline: none;
+  }
+  .out-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn-secondary {
+    flex: 1;
+    height: 46px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .btn-secondary:active { background: #232A3A; }
+
+  /* Status / alerts */
+  .status {
+    font-size: 12.5px;
+    margin-top: 10px;
+    min-height: 18px;
+    color: var(--muted);
+  }
+  .status.ok { color: var(--mtxk); }
+  .status.err { color: var(--danger); }
+  .status.info { color: var(--ngok); }
+
+  /* History */
+  .hist-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+  .hist-item:first-child { border-top: none; padding-top: 2px; }
+  .hist-meta { font-size: 12px; color: var(--text); font-weight: 600; }
+  .hist-sub { font-size: 11px; color: var(--muted); margin-top: 2px; font-family: ui-monospace, monospace; }
+  .btn-mini {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+
+  .note-footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  .shake { animation: shake 280ms ease-in-out; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- LOCK SCREEN -->
+  <section id="lockScreen" class="lock-wrap">
+    <div class="lock-head">
+      <div class="lock-shield">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <h2>MT XIN KEY — Admin Mobile</h2>
+      <p>Hệ cấp bản quyền Mobile (MTXK &amp; NGOK · PBKDF2 600K)</p>
+    </div>
+
+    <div class="card" id="lockCard">
+      <div class="section-label"><span>Mật khẩu mở khóa</span><span>ECDSA P-256</span></div>
+      <input id="pwInput" type="password" placeholder="Nhập mật khẩu Admin..." autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div style="height:12px"></div>
+      <button id="unlockBtn" class="btn-primary" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+        </svg>
+        <span id="unlockBtnText">Mở khóa bộ cấp Key</span>
+      </button>
+      <div id="lockStatus" class="status"></div>
+    </div>
+
+    <p class="note-footer">File riêng cho Admin — tuyệt đối không gửi cho khách hàng.</p>
+  </section>
+
+  <!-- MAIN SCREEN -->
+  <section id="mainScreen" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>MT XIN KEY Mobile</h1>
+          <p>Offline ECDSA P-256 · 5 VST</p>
+        </div>
+      </div>
+      <button id="lockBtn" class="btn-ghost" type="button" title="Khóa ngay">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Khóa
+      </button>
+    </header>
+
+    <!-- 1. Machine ID -->
+    <div class="card">
+      <div class="section-label">
+        <span>1. ID máy khách hàng</span>
+        <span id="idHint">MTID-XXXX-XXXX-XXXX-XXXX</span>
+      </div>
+      <div class="input-row">
+        <input id="hwidInput" class="mono" type="text" placeholder="Dán MTID-..." autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button id="pasteBtn" class="btn-paste" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+          </svg>
+          Dán
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Product -->
+    <div class="card">
+      <div class="section-label">
+        <span>2. Chọn VST cần kích hoạt</span>
+        <span id="sysBadgeText">Hệ MTXK</span>
+      </div>
+      <div class="prod-list" id="prodList"></div>
+    </div>
+
+    <!-- 3. Duration -->
+    <div class="card">
+      <div class="section-label">
+        <span>3. Thời hạn bản quyền</span>
+        <span id="durHint">Dùng thử 12 giờ</span>
+      </div>
+      <div class="dur-grid" id="durGrid"></div>
+      <div style="height:14px"></div>
+      <button id="genBtn" class="btn-primary" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <span id="genBtnText">Tạo &amp; Sao chép Key ngay</span>
+      </button>
+      <div id="mainStatus" class="status"></div>
+    </div>
+
+    <!-- 4. Output -->
+    <div class="card hidden" id="outputCard">
+      <div class="section-label">
+        <span id="outLabel">Mã kích hoạt</span>
+        <span id="outExp"></span>
+      </div>
+      <textarea id="keyOutput" class="key-box" readonly rows="3"></textarea>
+      <div class="out-actions">
+        <button id="copyBtn" class="btn-secondary" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          Sao chép lại Key
+        </button>
+      </div>
+    </div>
+
+    <!-- Session History -->
+    <div class="card hidden" id="historyCard">
+      <div class="section-label">
+        <span>Key vừa tạo trong phiên này</span>
+        <span>Tự xóa khi khóa</span>
+      </div>
+      <div id="historyList"></div>
+    </div>
+
+    <p class="note-footer">Chạy hoàn toàn trên máy điện thoại · Không cần Internet · Tương thích 100% Windows CNG ECDSA P-256.</p>
+  </section>
+</div>
+
+<script>
+// === ENCRYPTED ADMIN VAULT (PBKDF2-HMAC-SHA256 + SHA256-CTR + HMAC-SHA256) ===
+const VAULT = {"salt":"f45479c744a90f12319b112156999a9a","iter":600000,"ct":"4e1b040b981b968cfad37fc9d86abf9a32fa05a66d2f0054cb066dd971d5147b1f47325b3a236badf9e388be9ef457a78102e36dfa561ae4842f01ccf533e93534642566c9adabd16499c7dad6e92a570fd75feaa08bdaa5c5d05ab12622f3fc5463a49bba00812f379be480aa64fb292648b1cc92103c0b737054883d2261edc22fddcd7dec80ae6dec3816f7ce18bd5ce0f147c0","mac":"ad547a1067df8dac1a2cbfd77e224187fddaa016f4c856d424ef464e05eccec4"};
+
+// === PURE-JS CRYPTO ENGINE (NO crypto.subtle REQUIRED — WORKS 100% OFFLINE ON file://) ===
+const MT_CRYPTO = (() => {
+  const K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== "undefined") return new TextEncoder().encode(str);
+    const out = [];
+    for (let i = 0; i < str.length; i++) {
+      let c = str.charCodeAt(i);
+      if (c < 128) out.push(c);
+      else if (c < 2048) out.push(192 | (c >> 6), 128 | (c & 63));
+      else out.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));
+    }
+    return new Uint8Array(out);
+  }
+
+  function hexToBytes(hex) {
+    const out = new Uint8Array(hex.length / 2);
+    for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.substr(i * 2, 2), 16);
+    return out;
+  }
+
+  function bytesToBigInt(bytes) {
+    let v = 0n;
+    for (let i = 0; i < bytes.length; i++) v = (v << 8n) | BigInt(bytes[i]);
+    return v;
+  }
+
+  function bigIntToBytes32(n) {
+    const out = new Uint8Array(32);
+    let v = n;
+    for (let i = 31; i >= 0; i--) {
+      out[i] = Number(v & 0xffn);
+      v >>= 8n;
+    }
+    return out;
+  }
+
+  function concatBytes(...arrs) {
+    let total = 0;
+    for (const a of arrs) total += a.length;
+    const out = new Uint8Array(total);
+    let pos = 0;
+    for (const a of arrs) { out.set(a, pos); pos += a.length; }
+    return out;
+  }
+
+  function sha256(msg) {
+    const len = msg.length;
+    const bitLenHi = Math.floor((len * 8) / 0x100000000);
+    const bitLenLo = (len * 8) >>> 0;
+    const padLen = ((len + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(padLen);
+    buf.set(msg, 0);
+    buf[len] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, bitLenHi, false);
+    dv.setUint32(padLen - 4, bitLenLo, false);
+
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+
+    for (let off = 0; off < padLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+        const s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    const out = new Uint8Array(32);
+    const outView = new DataView(out.buffer);
+    outView.setUint32(0, h0, false); outView.setUint32(4, h1, false);
+    outView.setUint32(8, h2, false); outView.setUint32(12, h3, false);
+    outView.setUint32(16, h4, false); outView.setUint32(20, h5, false);
+    outView.setUint32(24, h6, false); outView.setUint32(28, h7, false);
+    return out;
+  }
+
+  function hmacSha256(key, data) {
+    let k = key.length > 64 ? sha256(key) : key;
+    const ipad = new Uint8Array(64);
+    const opad = new Uint8Array(64);
+    ipad.fill(0x36);
+    opad.fill(0x5c);
+    for (let i = 0; i < k.length; i++) {
+      ipad[i] ^= k[i];
+      opad[i] ^= k[i];
+    }
+    const inner = sha256(concatBytes(ipad, data));
+    return sha256(concatBytes(opad, inner));
+  }
+
+  function pbkdf2Sha256(passBytes, saltBytes, iterations, dkLen) {
+    const blocks = Math.ceil(dkLen / 32);
+    const out = new Uint8Array(blocks * 32);
+    const saltBlock = new Uint8Array(saltBytes.length + 4);
+    saltBlock.set(saltBytes, 0);
+    const dv = new DataView(saltBlock.buffer);
+
+    for (let b = 1; b <= blocks; b++) {
+      dv.setUint32(saltBytes.length, b, false);
+      let u = hmacSha256(passBytes, saltBlock);
+      const t = new Uint8Array(u);
+      for (let i = 1; i < iterations; i++) {
+        u = hmacSha256(passBytes, u);
+        for (let j = 0; j < 32; j++) t[j] ^= u[j];
+      }
+      out.set(t, (b - 1) * 32);
+    }
+    return out.subarray(0, dkLen);
+  }
+
+  function sha256Ctr(key, data) {
+    const out = new Uint8Array(data.length);
+    const ctrBuf = new Uint8Array(36);
+    ctrBuf.set(key, 0);
+    const dv = new DataView(ctrBuf.buffer);
+    let pos = 0, counter = 0;
+    while (pos < data.length) {
+      dv.setUint32(32, counter++, false);
+      const ks = sha256(ctrBuf);
+      const n = Math.min(32, data.length - pos);
+      for (let i = 0; i < n; i++) out[pos + i] = data[pos + i] ^ ks[i];
+      pos += n;
+    }
+    return out;
+  }
+
+  function ctEqual(a, b) {
+    if (a.length !== b.length) return false;
+    let diff = 0;
+    for (let i = 0; i < a.length; i++) diff |= (a[i] ^ b[i]);
+    return diff === 0;
+  }
+
+  async function unlockVault(password, vault) {
+    const salt = hexToBytes(vault.salt);
+    const ct = hexToBytes(vault.ct);
+    const macExpected = hexToBytes(vault.mac);
+    let dk;
+    if (typeof crypto !== "undefined" && crypto.subtle && crypto.subtle.deriveBits) {
+      const keyMat = await crypto.subtle.importKey("raw", utf8Bytes(password), "PBKDF2", false, ["deriveBits"]);
+      const bits = await crypto.subtle.deriveBits(
+        { name: "PBKDF2", hash: "SHA-256", salt, iterations: vault.iter },
+        keyMat,
+        512
+      );
+      dk = new Uint8Array(bits);
+    } else {
+      dk = pbkdf2Sha256(utf8Bytes(password), salt, vault.iter, 64);
+    }
+    const encKey = dk.subarray(0, 32);
+    const macKey = dk.subarray(32, 64);
+    const macActual = hmacSha256(macKey, concatBytes(salt, ct));
+    if (!ctEqual(macActual, macExpected)) return null;
+    const plain = sha256Ctr(encKey, ct);
+    const text = new TextDecoder().decode(plain);
+    return JSON.parse(text);
+  }
+
+  // === NIST P-256 (secp256r1) ECDSA WITH RFC 6979 DETERMINISTIC NONCE ===
+  const P  = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
+  const N  = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
+  const HALF_N = N >> 1n;
+  const Gx = 0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296n;
+  const Gy = 0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5n;
+
+  function mod(a, m) {
+    const r = a % m;
+    return r >= 0n ? r : r + m;
+  }
+
+  function modInv(a, m) {
+    let lm = 1n, hm = 0n;
+    let low = mod(a, m), high = m;
+    while (low > 1n) {
+      const q = high / low;
+      const nm = hm - lm * q;
+      const nw = high - low * q;
+      hm = lm; high = low;
+      lm = nm; low = nw;
+    }
+    return mod(lm, m);
+  }
+
+  function pointDouble(p) {
+    if (!p) return null;
+    const [X1, Y1, Z1] = p;
+    if (Y1 === 0n) return null;
+    const Z1sq = mod(Z1 * Z1, P);
+    const M = mod(3n * mod(X1 - Z1sq, P) * mod(X1 + Z1sq, P), P); // a = -3
+    const Y1sq = mod(Y1 * Y1, P);
+    const S = mod(4n * X1 * Y1sq, P);
+    const X3 = mod(M * M - 2n * S, P);
+    const Y3 = mod(M * mod(S - X3, P) - 8n * Y1sq * Y1sq, P);
+    const Z3 = mod(2n * Y1 * Z1, P);
+    return [X3, Y3, Z3];
+  }
+
+  function pointAdd(p1, p2) {
+    if (!p1) return p2;
+    if (!p2) return p1;
+    const [X1, Y1, Z1] = p1;
+    const [X2, Y2, Z2] = p2;
+    const Z1sq = mod(Z1 * Z1, P);
+    const Z2sq = mod(Z2 * Z2, P);
+    const U1 = mod(X1 * Z2sq, P);
+    const U2 = mod(X2 * Z1sq, P);
+    const S1 = mod(Y1 * Z2 * Z2sq, P);
+    const S2 = mod(Y2 * Z1 * Z1sq, P);
+    if (U1 === U2) {
+      if (S1 !== S2) return null;
+      return pointDouble(p1);
+    }
+    const H = mod(U2 - U1, P);
+    const R = mod(S2 - S1, P);
+    const H2 = mod(H * H, P);
+    const H3 = mod(H * H2, P);
+    const U1H2 = mod(U1 * H2, P);
+    const X3 = mod(R * R - H3 - 2n * U1H2, P);
+    const Y3 = mod(R * mod(U1H2 - X3, P) - S1 * H3, P);
+    const Z3 = mod(H * Z1 * Z2, P);
+    return [X3, Y3, Z3];
+  }
+
+  function scalarMulG(k) {
+    let res = null;
+    let addend = [Gx, Gy, 1n];
+    let n = k;
+    while (n > 0n) {
+      if (n & 1n) res = pointAdd(res, addend);
+      addend = pointDouble(addend);
+      n >>= 1n;
+    }
+    if (!res) return null;
+    const zInv = modInv(res[2], P);
+    const zInv2 = mod(zInv * zInv, P);
+    const x = mod(res[0] * zInv2, P);
+    const y = mod(res[1] * zInv2 * zInv, P);
+    return [x, y];
+  }
+
+  function ecdsaSignP256(privHex, hash32) {
+    const d = BigInt("0x" + privHex);
+    const xBytes = bigIntToBytes32(d);
+    const hInt = mod(bytesToBigInt(hash32), N);
+    const hBytes = bigIntToBytes32(hInt);
+
+    // RFC 6979 HMAC-SHA256 deterministic k
+    let v = new Uint8Array(32).fill(0x01);
+    let k = new Uint8Array(32).fill(0x00);
+    k = hmacSha256(k, concatBytes(v, new Uint8Array([0x00]), xBytes, hBytes));
+    v = hmacSha256(k, v);
+    k = hmacSha256(k, concatBytes(v, new Uint8Array([0x01]), xBytes, hBytes));
+    v = hmacSha256(k, v);
+
+    while (true) {
+      v = hmacSha256(k, v);
+      const candidate = bytesToBigInt(v);
+      if (candidate >= 1n && candidate < N) {
+        const pt = scalarMulG(candidate);
+        if (pt) {
+          const r = mod(pt[0], N);
+          if (r !== 0n) {
+            let s = mod(modInv(candidate, N) * mod(hInt + r * d, N), N);
+            if (s !== 0n) {
+              if (s > HALF_N) s = N - s;
+              const sig = new Uint8Array(64);
+              sig.set(bigIntToBytes32(r), 0);
+              sig.set(bigIntToBytes32(s), 32);
+              return sig;
+            }
+          }
+        }
+      }
+      k = hmacSha256(k, concatBytes(v, new Uint8Array([0x00])));
+      v = hmacSha256(k, v);
+    }
+  }
+
+  const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  function base32Encode(bytes) {
+    let out = "", bits = 0, val = 0;
+    for (let i = 0; i < bytes.length; i++) {
+      val = (val << 8) | bytes[i];
+      bits += 8;
+      while (bits >= 5) {
+        out += B32[(val >>> (bits - 5)) & 31];
+        bits -= 5;
+      }
+    }
+    if (bits > 0) out += B32[(val << (5 - bits)) & 31];
+    return out;
+  }
+
+  function normalizeMachineId(raw) {
+    const s = String(raw || "").trim().toUpperCase();
+    let out = "";
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if ((ch >= "A" && ch <= "Z") || (ch >= "0" && ch <= "9") || ch === "-") out += ch;
+    }
+    return out;
+  }
+
+  function generateKey({ system, privHex, machineId, prodCode, durationHours, nowMs }) {
+    const cleanId = normalizeMachineId(machineId);
+    if (cleanId.length < 8) throw new Error("ID máy không hợp lệ (quá ngắn).");
+    const now = typeof nowMs === "number" ? nowMs : Date.now();
+    let expiryVal = 0;
+    if (durationHours > 0) {
+      if (durationHours < 24) {
+        expiryVal = Math.floor(now / 1000) + durationHours * 3600;
+      } else {
+        expiryVal = Math.floor(now / 86400000) + Math.floor(durationHours / 24);
+      }
+    }
+    const prefix = system === "NGOK" ? "NGOK" : "MTXK";
+    const payload = prefix + "_V1|" + cleanId + "|" + prodCode + "|" + String(expiryVal);
+    const digest = sha256(utf8Bytes(payload));
+    const sig64 = ecdsaSignP256(privHex, digest);
+
+    const packed = new Uint8Array(68);
+    packed[0] = expiryVal & 0xff;
+    packed[1] = (expiryVal >>> 8) & 0xff;
+    packed[2] = (expiryVal >>> 16) & 0xff;
+    packed[3] = (expiryVal >>> 24) & 0xff;
+    packed.set(sig64, 4);
+
+    const b32 = base32Encode(packed);
+    let formatted = prefix;
+    for (let i = 0; i < b32.length; i++) {
+      if (i % 22 === 0) formatted += "-";
+      formatted += b32[i];
+    }
+    return { key: formatted, expiryVal, cleanId };
+  }
+
+  return { unlockVault, generateKey, normalizeMachineId };
+})();
+
+// === UI CONTROLLER (SKIPPED WHEN IMPORTED IN NODE.JS VERIFIER) ===
+if (typeof document !== "undefined") {
+  const PRODUCTS = [
+    { code: "SSTRIG", name: "Sweet Sidechain Trigger", sub: "Tắt/mở vang tự động (v2.2)", system: "MTXK" },
+    { code: "MTKEY1", name: "MT KEY 3.4 / 3.5", sub: "Tự dò tone nhạc YouTube", system: "MTXK" },
+    { code: "MTTUPE", name: "MT TUPE (V1)", sub: "Bóng đèn ấm giọng bản V1", system: "MTXK" },
+    { code: "MTSKIL", name: "MT SKill", sub: "Hiệu ứng giọng hát", system: "MTXK" },
+    { code: "MTTUP2", name: "MT TUPE V2", sub: "Hệ khóa riêng NGHE O KEY", system: "NGOK" }
+  ];
+
+  const DURATIONS = [
+    { hours: 12, label: "12 Giờ", hint: "Dùng thử tự khóa sau 12 giờ" },
+    { hours: 168, label: "1 Tuần", hint: "Hết hạn sau 7 ngày" },
+    { hours: 720, label: "1 Tháng", hint: "Hết hạn sau 30 ngày" },
+    { hours: 2160, label: "3 Tháng", hint: "Hết hạn sau 90 ngày" },
+    { hours: 4320, label: "6 Tháng", hint: "Hết hạn sau 180 ngày" },
+    { hours: 0, label: "Vĩnh viễn", hint: "Kích hoạt trọn đời theo máy" }
+  ];
+
+  const state = {
+    keys: null,
+    selectedProd: PRODUCTS[0],
+    selectedDur: DURATIONS[0],
+    history: []
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function setStatus(el, msg, cls) {
+    el.textContent = msg;
+    el.className = "status" + (cls ? " " + cls : "");
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function renderProducts() {
+    const wrap = $("prodList");
+    wrap.innerHTML = "";
+    PRODUCTS.forEach((p) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isActive = state.selectedProd.code === p.code;
+      const isNgok = p.system === "NGOK";
+      btn.className = "prod-item" + (isActive ? (isNgok ? " active-ngok" : " active-mtxk") : "");
+      btn.innerHTML = `
+        <div>
+          <span class="prod-name">${p.name}</span>
+          <span class="prod-sub">${p.sub}</span>
+        </div>
+        <span class="badge ${isNgok ? "badge-ngok" : "badge-mtxk"}">${p.system}</span>
+      `;
+      btn.addEventListener("click", () => {
+        state.selectedProd = p;
+        renderProducts();
+        renderDurations();
+        updateThemeMode();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderDurations() {
+    const wrap = $("durGrid");
+    wrap.innerHTML = "";
+    const isNgok = state.selectedProd.system === "NGOK";
+    DURATIONS.forEach((d) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isActive = state.selectedDur.hours === d.hours;
+      btn.className = "dur-btn" + (isActive ? " active" + (isNgok ? " ngok-mode" : "") : "");
+      btn.textContent = d.label;
+      btn.addEventListener("click", () => {
+        state.selectedDur = d;
+        $("durHint").textContent = d.hint;
+        renderDurations();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function updateThemeMode() {
+    const isNgok = state.selectedProd.system === "NGOK";
+    $("sysBadgeText").textContent = isNgok ? "Hệ NGOK (Riêng)" : "Hệ MTXK";
+    $("genBtn").className = "btn-primary" + (isNgok ? " ngok-mode" : "");
+    $("genBtnText").textContent = isNgok ? "Tạo & Sao chép Key NGOK" : "Tạo & Sao chép Key MTXK";
+  }
+
+  function renderHistory() {
+    const card = $("historyCard");
+    const list = $("historyList");
+    if (!state.history.length) {
+      card.classList.add("hidden");
+      return;
+    }
+    card.classList.remove("hidden");
+    list.innerHTML = "";
+    state.history.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "hist-item";
+      row.innerHTML = `
+        <div style="min-width:0">
+          <div class="hist-meta">${item.prodName} · ${item.durLabel}</div>
+          <div class="hist-sub">${item.cleanId}</div>
+        </div>
+        <button type="button" class="btn-mini">Copy</button>
+      `;
+      row.querySelector("button").addEventListener("click", async () => {
+        const ok = await copyText(item.key);
+        setStatus($("mainStatus"), ok ? "Đã sao chép lại key cho " + item.prodName : "Không tự copy được, hãy chọn thủ công.", ok ? "ok" : "err");
+      });
+      list.appendChild(row);
+    });
+  }
+
+  function doUnlock() {
+    const pw = $("pwInput").value;
+    if (!pw) {
+      setStatus($("lockStatus"), "Vui lòng nhập mật khẩu.", "err");
+      return;
+    }
+    $("unlockBtn").disabled = true;
+    $("unlockBtnText").textContent = "Đang giải mã khóa...";
+    setStatus($("lockStatus"), "Đang xác thực PBKDF2-SHA256...", "info");
+
+    setTimeout(async () => {
+      try {
+        const decrypted = await MT_CRYPTO.unlockVault(pw, VAULT);
+        if (!decrypted || !decrypted.mtxk || !decrypted.ngok) {
+          $("lockCard").classList.remove("shake");
+          void $("lockCard").offsetWidth;
+          $("lockCard").classList.add("shake");
+          setStatus($("lockStatus"), "Sai mật khẩu! Vui lòng thử lại.", "err");
+          $("pwInput").value = "";
+          $("pwInput").focus();
+        } else {
+          state.keys = decrypted;
+          $("pwInput").value = "";
+          $("lockScreen").classList.add("hidden");
+          $("mainScreen").classList.remove("hidden");
+          setStatus($("mainStatus"), "Sẵn sàng. Dán ID máy khách rồi bấm Tạo Key.", "ok");
+        }
+      } catch (e) {
+        setStatus($("lockStatus"), "Lỗi giải mã: " + e.message, "err");
+      } finally {
+        $("unlockBtn").disabled = false;
+        $("unlockBtnText").textContent = "Mở khóa bộ cấp Key";
+      }
+    }, 30);
+  }
+
+  $("unlockBtn").addEventListener("click", doUnlock);
+  $("pwInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") doUnlock();
+  });
+
+  $("lockBtn").addEventListener("click", () => {
+    state.keys = null;
+    state.history = [];
+    $("keyOutput").value = "";
+    $("hwidInput").value = "";
+    $("outputCard").classList.add("hidden");
+    $("historyCard").classList.add("hidden");
+    $("mainScreen").classList.add("hidden");
+    $("lockScreen").classList.remove("hidden");
+    setStatus($("lockStatus"), "Đã khóa an toàn và xóa khóa khỏi RAM.", "");
+    $("pwInput").focus();
+  });
+
+  $("pasteBtn").addEventListener("click", async () => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        const t = await navigator.clipboard.readText();
+        if (t) {
+          $("hwidInput").value = MT_CRYPTO.normalizeMachineId(t);
+          setStatus($("mainStatus"), "Đã dán ID máy từ Clipboard.", "ok");
+          return;
+        }
+      }
+    } catch (_) {}
+    $("hwidInput").focus();
+    setStatus($("mainStatus"), "Trình duyệt chặn tự dán — anh chạm giữ vào ô ID để dán nhé.", "info");
+  });
+
+  $("hwidInput").addEventListener("input", () => {
+    const el = $("hwidInput");
+    const pos = el.selectionStart;
+    el.value = el.value.toUpperCase();
+    try { el.setSelectionRange(pos, pos); } catch (_) {}
+  });
+
+  $("genBtn").addEventListener("click", async () => {
+    if (!state.keys) return;
+    const rawId = $("hwidInput").value;
+    const cleanId = MT_CRYPTO.normalizeMachineId(rawId);
+    if (!cleanId || cleanId.length < 8) {
+      setStatus($("mainStatus"), "Vui lòng nhập hoặc dán đúng ID máy khách (MTID-...).", "err");
+      $("hwidInput").focus();
+      return;
+    }
+    $("hwidInput").value = cleanId;
+    try {
+      const prod = state.selectedProd;
+      const dur = state.selectedDur;
+      const privHex = prod.system === "NGOK" ? state.keys.ngok : state.keys.mtxk;
+      const res = MT_CRYPTO.generateKey({
+        system: prod.system,
+        privHex,
+        machineId: cleanId,
+        prodCode: prod.code,
+        durationHours: dur.hours
+      });
+      $("keyOutput").value = res.key;
+      $("outLabel").textContent = prod.name + " (" + prod.system + ")";
+      $("outExp").textContent = dur.label;
+      $("outputCard").classList.remove("hidden");
+
+      const copied = await copyText(res.key);
+      setStatus(
+        $("mainStatus"),
+        copied
+          ? "Đã tạo và TỰ ĐỘNG SAO CHÉP Key! Anh chỉ cần qua Zalo dán gửi khách."
+          : "Đã tạo Key thành công! Bấm nút Sao chép bên dưới.",
+        "ok"
+      );
+
+      state.history.unshift({
+        prodName: prod.name,
+        durLabel: dur.label,
+        cleanId: res.cleanId,
+        key: res.key
+      });
+      if (state.history.length > 5) state.history.pop();
+      renderHistory();
+    } catch (e) {
+      setStatus($("mainStatus"), "Lỗi tạo key: " + e.message, "err");
+    }
+  });
+
+  $("copyBtn").addEventListener("click", async () => {
+    const key = $("keyOutput").value;
+    if (!key) return;
+    const ok = await copyText(key);
+    setStatus($("mainStatus"), ok ? "Đã sao chép Key vào Clipboard!" : "Hãy chạm giữ vào ô Key để sao chép.", ok ? "ok" : "err");
+  });
+
+  renderProducts();
+  renderDurations();
+  updateThemeMode();
+}
+</script>
+</body>
+</html>

@@ -515,7 +515,7 @@
 
 <script>
 // === ENCRYPTED ADMIN VAULT (PBKDF2-HMAC-SHA256 + SHA256-CTR + HMAC-SHA256) ===
-const VAULT = {"salt":"b4d92c079be15016c53bf3c71ad7524d","iter":600000,"ct":"6a14bd6b1a8f90ddde7e357207bb7b6136ac41cea466cedb942cc6ab4824f36da6dbaacd2c5cbbdcd7a529c89b0beab820d7c3bfaeccf1cb39e6847d2bd1457a7f08e63cf2b671acf5862e49955e81cd09c5f446042ac2bdc4fc05cf299a3b2c06c46ec3cb37c43a307174c9220cf4479a4e74ab3450f4bfc9fbd62c03281d85a31258df876ca4fc5a268c39c06fe80e35a25381a0","mac":"5e4aca13746c66c73da78b047e6a534e493925eacf308b1bcd8b3fab1467df64"};
+const VAULT = {"salt":"8511796eeb8d7ff73902a9d29094bf04","iter":600000,"ct":"7c8db58b6c57908e718d4579c8d83518adc96889e0a5fdbba407d6bf7b5af9b458c58b9b5ca811b1cb9bf639c36796bf4ed7dde7aa1ecf239ad3c1e93ae142f75fe1b61c152a42eb5df8a19e2eb6b3d46365ed7a04aeae41ac6f23fe9f1b9d545391af7c0309a7981efe98feade896e97c0f6325071264acea3052aaea18143c5bead4f159e440ed46517e62b31fd4ac2834930b74","mac":"cd621a908a737e9aad0213d13693a78dfb76aef3674cfc34f4082652c1d6608b"};
 
 // === PURE-JS CRYPTO ENGINE (NO crypto.subtle REQUIRED — WORKS 100% OFFLINE ON file://) ===
 const MT_CRYPTO = (() => {
@@ -891,6 +891,7 @@ if (typeof document !== "undefined") {
     { code: "MTSKIL", name: "MT SKill", sub: "Hiệu ứng giọng hát", system: "MTXK" },
     { code: "MTYTB1", name: "MIEUTHIEN YTB", sub: "Ứng dụng Karaoke YouTube", system: "MTXK" },
     { code: "HLMUS1", name: "HieuLive Bridge (MusicIn + Send)", sub: "Thay thế ASIO Link Pro (1 Key mở cả bộ)", system: "MTXK" },
+    { code: "MTZET1", name: "MT ZET", sub: "0ms 3-Knob Vocal Sculptor (MT ZET)", system: "MTXK" },
     { code: "MTTUP2", name: "MT TUPE V2", sub: "Hệ khóa riêng NGHE O KEY", system: "NGOK" }
   ];
 

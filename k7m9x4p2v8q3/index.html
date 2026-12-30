@@ -515,7 +515,7 @@
 
 <script>
 // === ENCRYPTED ADMIN VAULT (PBKDF2-HMAC-SHA256 + SHA256-CTR + HMAC-SHA256) ===
-const VAULT = {"salt":"8511796eeb8d7ff73902a9d29094bf04","iter":600000,"ct":"7c8db58b6c57908e718d4579c8d83518adc96889e0a5fdbba407d6bf7b5af9b458c58b9b5ca811b1cb9bf639c36796bf4ed7dde7aa1ecf239ad3c1e93ae142f75fe1b61c152a42eb5df8a19e2eb6b3d46365ed7a04aeae41ac6f23fe9f1b9d545391af7c0309a7981efe98feade896e97c0f6325071264acea3052aaea18143c5bead4f159e440ed46517e62b31fd4ac2834930b74","mac":"cd621a908a737e9aad0213d13693a78dfb76aef3674cfc34f4082652c1d6608b"};
+const VAULT = {"salt":"e498d2790c2430ec036f7715e5276f9b","iter":600000,"ct":"bf6fafc820c95fbe539f5d6c3abbf59d140eddc7121011413862ce3becc3c5a5483466f3174246ed2dc2a3b598b3f4d9a2d9b5d1aec29e50b4b9401d3ed5db466899aa25edfeb0c6b599f5349c89d47ad9bab799dbf539a43260e0f3f7346021812a936056e13fc44db5e0a5a8793bba12e0078917975a5ebcb845d394f54f89f7125f8b92d4a56b2f84b1d3e440c685b81193bf39","mac":"3bbadca315638f5de148abc3e3503ae51ceb636ae296a051561ed404c018bc02"};
 
 // === PURE-JS CRYPTO ENGINE (NO crypto.subtle REQUIRED — WORKS 100% OFFLINE ON file://) ===
 const MT_CRYPTO = (() => {
@@ -892,7 +892,8 @@ if (typeof document !== "undefined") {
     { code: "MTYTB1", name: "MIEUTHIEN YTB", sub: "Ứng dụng Karaoke YouTube", system: "MTXK" },
     { code: "HLMUS1", name: "HieuLive Bridge (MusicIn + Send)", sub: "Thay thế ASIO Link Pro (1 Key mở cả bộ)", system: "MTXK" },
     { code: "MTZET1", name: "MT ZET", sub: "0ms 3-Knob Vocal Sculptor (MT ZET)", system: "MTXK" },
-    { code: "MTTUP2", name: "MT TUPE V2", sub: "Hệ khóa riêng NGHE O KEY", system: "NGOK" }
+    { code: "MTTUP2", name: "MT TUPE V2", sub: "Hệ khóa riêng NGHE O KEY", system: "NGOK" },
+    { code: "MTVVRB", name: "MieuThien Vocal Verb", sub: "Vang hát live 4-Engine (NGHE O KEY)", system: "NGOK" }
   ];
 
   const DURATIONS = [
